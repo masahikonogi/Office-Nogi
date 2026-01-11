@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>経営コンサルタント 乃木正彦 | Masahiko Nogi Portfolio</title>
+    <meta name="description" content="経営コンサルタント 乃木正彦のポートフォリオサイト。社員を元気に、社会ももっと。インクルーシブを実現します。">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a',   /* ダークブルー */
+                        accent: '#f472b6',    /* ライトピンク */
+                        light: '#f3f4f6',     /* ライトグレー */
+                        darkbg: '#0f172a',    /* ダークモード背景 */
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        heading: ['"Montserrat"', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* カスタムスタイル */
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        /* スクロールアニメーション用クラス */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 背景の装飾 */
+        .bg-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(30, 58, 138, 0.1) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .dark .bg-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(244, 114, 182, 0.1) 1px, transparent 0);
+        }
+    </style>
+</head>
+<body class="bg-light text-slate-800 dark:bg-darkbg dark:text-slate-100 selection:bg-accent selection:text-white">
+
+    <!-- ナビゲーション -->
+    <nav class="fixed w-full z-50 bg-light/90 dark:bg-darkbg/90 backdrop-blur-sm border-b border-gray-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- ロゴ -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-heading text-xl font-bold text-primary dark:text-white tracking-wider hover:text-accent transition-colors">
+                        M.NOGI
+                    </a>
+                </div>
+                
+                <!-- メニュー & ダークモードトグル -->
+                <div class="flex items-center space-x-6">
+                    <a href="#about" class="hidden md:block text-sm font-medium hover:text-accent transition-colors">Who I Am</a>
+                    <a href="#contact" class="hidden md:block text-sm font-medium hover:text-accent transition-colors">Contact</a>
+                    
+                    <!-- トグルボタン -->
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors focus:outline-none" aria-label="Toggle Dark Mode">
+                        <i class="fas fa-sun text-yellow-500 hidden dark:block text-lg"></i>
+                        <i class="fas fa-moon text-primary block dark:hidden text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. ヒーローセクション -->
+    <section class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden bg-pattern">
+        <!-- 装飾的な背景円 -->
+        <div class="absolute top-20 left-10 w-64 h-64 bg-accent/10 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-primary/10 dark:bg-primary/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <h2 class="text-accent font-bold tracking-widest text-sm md:text-base uppercase mb-4 animate-[fadeInUp_1s_ease-out_forwards]">
+                Management Consultant
+            </h2>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-primary dark:text-white mb-6 leading-tight animate-[fadeInUp_1s_ease-out_0.2s_forwards] opacity-0">
+                社員を元気に、<br class="md:hidden">社会ももっと
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-10 font-light animate-[fadeInUp_1s_ease-out_0.4s_forwards] opacity-0">
+                インクルーシブを実現します
+            </p>
+            <div class="animate-[fadeInUp_1s_ease-out_0.6s_forwards] opacity-0">
+                <a href="#contact" class="inline-block bg-primary hover:bg-blue-800 dark:bg-accent dark:hover:bg-pink-500 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition duration-300">
+                    ご相談はこちら
+                </a>
+            </div>
+        </div>
+
+        <!-- スクロールダウンインジケーター -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-slate-400 hover:text-accent transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 2. 自己紹介セクション -->
+    <section id="about" class="py-24 bg-white dark:bg-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-primary dark:text-white mb-4">Who I Am</h2>
+                <div class="h-1 w-20 bg-accent mx-auto rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- プロフィール画像（SVGイラスト代替） -->
+                <div class="w-full md:w-1/2 flex justify-center reveal">
+                    <div class="relative w-64 h-64 md:w-80 md:h-80">
+                        <!-- 画像の枠 -->
+                        <div class="absolute inset-0 bg-accent/20 rounded-full animate-pulse"></div>
+                        <div class="absolute inset-4 bg-white dark:bg-slate-700 rounded-full shadow-xl overflow-hidden flex items-end justify-center border-4 border-white dark:border-slate-600">
+                            <!-- 清潔感のあるカジュアルな男性イラスト (FontAwesomeとCSSで構成) -->
+                            <!-- ※実際のプロジェクトでは提供された画像を使用しますが、ここでは要件に合わせてSVG構成で表現します -->
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Masahiko&backgroundColor=c0aede&clothing=blazerAndShirt&clothingColor=3c4f76&hairColor=2c1b18&top=shortHairShortFlat&skinColor=f8d25c" 
+                                 alt="乃木正彦" 
+                                 class="w-full h-full object-cover transform translate-y-2 hover:scale-105 transition duration-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 本文 -->
+                <div class="w-full md:w-1/2 reveal">
+                    <h3 class="text-2xl font-bold mb-4 text-slate-800 dark:text-white">
+                        <span class="text-base text-accent font-normal block mb-1">経営コンサルタント</span>
+                        乃木 正彦
+                    </h3>
+                    <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <p>
+                            初めまして経営コンサルタント・乃木正彦と申します。
+                        </p>
+                        <p>
+                            これまで15年以上にわたり、IT、製造、小売など様々な業界にて経営企画事項を経験して参りました。
+                        </p>
+                        <p>
+                            私の強みは、数字だけを見るのではなく「働く人」の感情やモチベーションに寄り添った改革案を提示することです。組織の壁を取り払い、多様な人材が活躍できる「インクルーシブな経営」こそが、持続可能な成長の鍵であると確信しています。
+                        </p>
+                        <div class="pt-4">
+                            <ul class="grid grid-cols-2 gap-4">
+                                <li class="flex items-center space-x-2">
+                                    <i class="fas fa-check text-accent"></i>
+                                    <span>経営戦略策定</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <i class="fas fa-check text-accent"></i>
+                                    <span>組織風土改革</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <i class="fas fa-check text-accent"></i>
+                                    <span>新規事業開発</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <i class="fas fa-check text-accent"></i>
+                                    <span>人材育成・採用</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. お問い合わせセクション -->
+    <section id="contact" class="py-24 bg-light dark:bg-darkbg relative overflow-hidden transition-colors duration-300">
+        <!-- 背景装飾 -->
+        <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary/5 dark:bg-primary/10 rounded-full"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-primary dark:text-white mb-4">Get In Touch</h2>
+                <div class="h-1 w-20 bg-accent mx-auto rounded-full mb-6"></div>
+                <p class="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+                    社員のやる気・採用・新規開拓等の経営に関するご相談はお気軽にどうぞ。<br>
+                    初回ヒアリングは無料にて承っております。
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 md:p-12 reveal">
+                <form onsubmit="event.preventDefault(); alert('お問い合わせありがとうございます。\n現在デモモードのため送信されません。');" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- お名前 -->
+                        <div class="space-y-2">
+                            <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300">お名前</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-transparent transition duration-200 outline-none" placeholder="山田 太郎">
+                        </div>
+                        
+                        <!-- メールアドレス -->
+                        <div class="space-y-2">
+                            <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300">メールアドレス</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-transparent transition duration-200 outline-none" placeholder="example@email.com">
+                        </div>
+                    </div>
+
+                    <!-- お問い合わせ内容 -->
+                    <div class="space-y-2">
+                        <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300">お問い合わせ内容</label>
+                        <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-slate-600 bg-gray-50 dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-transparent transition duration-200 outline-none resize-none" placeholder="ご相談内容をご記入ください"></textarea>
+                    </div>
+
+                    <!-- 送信ボタン -->
+                    <div class="text-center pt-4">
+                        <button type="submit" class="w-full md:w-auto px-10 py-4 bg-primary hover:bg-blue-800 dark:bg-accent dark:hover:bg-pink-500 text-white font-bold rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition duration-300 flex items-center justify-center mx-auto space-x-2">
+                            <span>メッセージを送信</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- SNSリンク -->
+                <div class="mt-12 pt-8 border-t border-gray-100 dark:border-slate-700 text-center">
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">SNSでも情報を発信しています</p>
+                    <div class="flex justify-center space-x-8">
+                        <a href="#" class="group flex flex-col items-center space-y-2">
+                            <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center group-hover:bg-[#1DA1F2] transition-colors duration-300">
+                                <i class="fab fa-twitter text-slate-600 dark:text-slate-300 group-hover:text-white text-xl"></i>
+                            </div>
+                            <span class="text-xs text-slate-500 group-hover:text-[#1DA1F2]">X (Twitter)</span>
+                        </a>
+                        <a href="#" class="group flex flex-col items-center space-y-2">
+                            <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center group-hover:bg-[#0A66C2] transition-colors duration-300">
+                                <i class="fab fa-linkedin-in text-slate-600 dark:text-slate-300 group-hover:text-white text-xl"></i>
+                            </div>
+                            <span class="text-xs text-slate-500 group-hover:text-[#0A66C2]">LinkedIn</span>
+                        </a>
+                        <a href="#" class="group flex flex-col items-center space-y-2">
+                            <div class="w-12 h-12 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center group-hover:bg-[#395185] transition-colors duration-300">
+                                <i class="fab fa-facebook-f text-slate-600 dark:text-slate-300 group-hover:text-white text-xl"></i>
+                            </div>
+                            <span class="text-xs text-slate-500 group-hover:text-[#395185]">Facebook</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="bg-primary dark:bg-slate-900 text-white py-8 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="font-heading text-lg font-bold mb-2">M.NOGI CONSULTING</p>
+            <p class="text-blue-200 text-sm">© 2024 Masahiko Nogi. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // --- ダークモードの制御 ---
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        
+        // 初期設定：ローカルストレージまたはシステム設定を確認
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // トグルボタンのクリックイベント
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        });
+
+        // --- スクロールアニメーション (Intersection Observer) ---
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // 一度表示されたら監視を解除（オプション）
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            root: null,
+            threshold: 0.15, // 要素の15%が見えたら発火
+            rootMargin: "0px"
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
